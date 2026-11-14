@@ -1,0 +1,21 @@
+{
+  "name": "Frankmaaans Payloads",
+  "icons_url": "icons.json",
+  "payloads": [
+    {
+      "id": "zhithemes",
+      "name": "ZhiThemes",
+      "filename": "ZhiThemes.elf",
+      "url": "https://github.com/itsRealZhi/ZhiThemes/releases/download/v0.1.0-alpha/ZhiThemes.elf",
+      "description": "Custom themes for the real PS5 Home screen. Made by Zhi.
+
+This is not an app that looks like the PS5 menu. ZhiThemes changes the real ShellUI, the actual Home you use every day: your games row, your folders (yes, folders), the top bar, the game hub, Settings and Trophies. You keep using your PS5 like always, it just looks the way you want.",
+      "version": "v0.1.0-alpha",
+      "last_update": "2026-11-12",
+      "category": "Theme",
+      "checksum": "379dd037d539df59515309d388bf39fab9a4bf5eabe13642e21c946e5930c8fe",
+      "author": "itsRealZhi",
+      "icon_key": "zhithemes"
+    }
+  ]
+}
