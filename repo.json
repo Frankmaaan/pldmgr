@@ -14,6 +14,19 @@
       "checksum": "9b10d1cd2e5f2dcdce482790fa3e9bdd0fcd7797ca6550683439db64c61209c1",
       "author": "itsRealZhi",
       "icon_key": "zhithemes"
+    },
+    {
+      "id": "kstuff-lite",
+      "name": "kstuff-lite",
+      "filename": "kstuff-lite.elf",
+      "url": "https://github.com/drakmor/kstuff-lite/releases/download/1.2-dr-test2/kstuff.elf",
+      "description": "Lite version of kstuff by drakmor",
+      "version": "v1.2-dr-test2",
+      "last_update": "2026-07-11",
+      "category": "System & Jailbreak",
+      "checksum": "2b699d411079a21dba7c39a02993fc0fb21e52f434103e884a0c892fafe56b75",
+      "author": "drakmor",
+      "icon_key": "kstuff-lite"
     }
   ]
 }
