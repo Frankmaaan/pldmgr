@@ -6,12 +6,12 @@
       "id": "zhithemes",
       "name": "ZhiThemes",
       "filename": "ZhiThemes.elf",
-      "url": "https://github.com/itsRealZhi/ZhiThemes/releases/download/v0.1.0-alpha/ZhiThemes.elf",
+      "url": "https://github.com/itsRealZhi/ZhiThemes/releases/download/v0.1.1-alpha/ZhiThemes.elf",
       "description": "Custom themes for the real PS5 Home screen. Made by Zhi.",
-      "version": "v0.1.0-alpha",
-      "last_update": "2026-11-12",
+      "version": "v0.1.1-alpha",
+      "last_update": "2026-11-23",
       "category": "Theme",
-      "checksum": "379dd037d539df59515309d388bf39fab9a4bf5eabe13642e21c946e5930c8fe",
+      "checksum": "9b10d1cd2e5f2dcdce482790fa3e9bdd0fcd7797ca6550683439db64c61209c1",
       "author": "itsRealZhi",
       "icon_key": "zhithemes"
     }
