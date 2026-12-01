@@ -1,0 +1,173 @@
+name: Update Payloads Repository
+
+on:
+  schedule:
+    # Läuft einmal täglich um 04:00 UTC (05:00 MEZ / 06:00 MESZ)
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-payloads:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Update repo.json from GitHub Releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JSON_FILE: repo.json
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          import re
+          import tempfile
+          import urllib.error
+          import urllib.request
+          from datetime import datetime, timezone
+
+          json_path = os.environ["JSON_FILE"]
+          token = os.environ.get("GITHUB_TOKEN", "")
+
+          with open(json_path, "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          def api_get(url: str) -> dict | list:
+              headers = {
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "github-actions-payload-updater",
+              }
+              if token:
+                  headers["Authorization"] = f"Bearer {token}"
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return json.loads(resp.read().decode("utf-8"))
+
+          def extract_owner_repo(url: str) -> tuple[str, str] | None:
+              match = re.match(r"^https://github\.com/([^/]+)/([^/]+)/", url)
+              if not match:
+                  return None
+              return match.group(1), match.group(2)
+
+          def select_asset(assets: list[dict], current_url: str, filename: str) -> dict | None:
+              if not assets:
+                  return None
+              current_asset_name = current_url.rstrip("/").split("/")[-1]
+              for asset in assets:
+                  if asset.get("name") == current_asset_name:
+                      return asset
+              for asset in assets:
+                  if asset.get("name") == filename:
+                      return asset
+              for asset in assets:
+                  if str(asset.get("name", "")).lower().endswith(".elf"):
+                      return asset
+              return None
+
+          def extract_sha256(asset: dict, fallback_checksum: str) -> str:
+              digest = str(asset.get("digest") or "").strip()
+              if digest.lower().startswith("sha256:"):
+                  digest = digest.split(":", 1)[1].strip()
+              if re.fullmatch(r"[0-9a-fA-F]{64}", digest):
+                  return digest.lower()
+              return fallback_checksum
+
+          changed = False
+
+          for payload in data.get("payloads", []):
+              owner_repo = extract_owner_repo(payload.get("url", ""))
+              if not owner_repo:
+                  print(f"Skipping {payload.get('id')}: could not parse owner/repo from url")
+                  continue
+
+              owner, repo = owner_repo
+              releases_api = f"https://api.github.com/repos/{owner}/{repo}/releases?per_page=10"
+
+              try:
+                  releases = api_get(releases_api)
+              except urllib.error.HTTPError as e:
+                  print(f"Failed fetching releases for {owner}/{repo}: HTTP {e.code}")
+                  continue
+
+              if not isinstance(releases, list) or not releases:
+                  print(f"No releases found for {owner}/{repo}")
+                  continue
+
+              published_releases = [r for r in releases if not r.get("draft")]
+              if not published_releases:
+                  print(f"No published releases found for {owner}/{repo}")
+                  continue
+
+              release = published_releases[0]
+              tag_name = release.get("tag_name")
+              assets = release.get("assets", [])
+              asset = select_asset(
+                  assets,
+                  current_url=payload.get("url", ""),
+                  filename=payload.get("filename", ""),
+              )
+
+              if not tag_name or not asset or not asset.get("browser_download_url"):
+                  print(f"No matching asset found for {owner}/{repo} in release {tag_name}")
+                  continue
+
+              new_url = asset["browser_download_url"]
+              new_version = tag_name
+              new_checksum = extract_sha256(asset, payload.get("checksum", ""))
+
+              published_at = release.get("published_at") or release.get("created_at")
+              if published_at:
+                  new_last_update = datetime.fromisoformat(
+                      published_at.replace("Z", "+00:00")
+                  ).astimezone(timezone.utc).strftime("%Y-%m-%d")
+              else:
+                  new_last_update = payload.get("last_update", "")
+
+              if (
+                  payload.get("url") != new_url
+                  or payload.get("version") != new_version
+                  or payload.get("checksum") != new_checksum
+                  or payload.get("last_update") != new_last_update
+              ):
+                  payload["url"] = new_url
+                  payload["version"] = new_version
+                  payload["last_update"] = new_last_update
+                  payload["checksum"] = new_checksum
+                  changed = True
+                  print(
+                      f"Updated {payload.get('id')}: version={new_version}, "
+                      f"url={new_url}, checksum={new_checksum}"
+                  )
+              else:
+                  print(f"No changes for {payload.get('id')} ({new_version})")
+
+          if changed:
+              with tempfile.NamedTemporaryFile(
+                  "w", encoding="utf-8", dir=os.path.dirname(os.path.abspath(json_path)), delete=False
+              ) as tmp:
+                  json.dump(data, tmp, indent=2, ensure_ascii=False)
+                  tmp.write("\n")
+                  tmp_path = tmp.name
+              os.replace(tmp_path, json_path)
+          EOF
+
+      - name: Commit and push changes
+        run: |
+          if git diff --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ env.JSON_FILE }}"
+          git commit -m "chore: update repo.json payloads"
+          git push
