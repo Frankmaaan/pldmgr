@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -92,7 +92,7 @@ jobs:
                   continue
 
               owner, repo = owner_repo
-              releases_api = f"https://api.github.com/repos/{owner}/{repo}/releases?per_page=20"
+              releases_api = f"https://api.github.com/repos/{owner}/{repo}/releases?per_page=10"
 
               try:
                   releases = api_get(releases_api)
