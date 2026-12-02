@@ -2,8 +2,8 @@ name: Update Payloads Repository
 
 on:
   schedule:
-    # Läuft einmal täglich um 04:00 UTC (05:00 MEZ / 06:00 MESZ)
-    - cron: '0 4 * * *'
+    - cron: '30 16 * * *'
+      timezone: 'Europe/Berlin'
   workflow_dispatch:
 
 permissions:
