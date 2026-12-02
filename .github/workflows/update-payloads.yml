@@ -2,7 +2,7 @@ name: Update Payloads Repository
 
 on:
   schedule:
-    - cron: '30 16 * * *'
+    - cron: '*/5 * * * *'
       timezone: 'Europe/Berlin'
   workflow_dispatch:
 
