@@ -34,7 +34,7 @@
     {
       "id": "ps5-mvfg",
       "name": "ps5-mvfg",
-      "filename": "auto-baseps5.elf",
+      "filename": "auto-mvfg120.elf",
       "url": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf",
       "description": "Frame generation for PS5 games on a jailbroken PS5 or PS5 Pro: 30 → 60 and 40 → 120 fps, with an in-game menu",
       "version": "v0.9",
