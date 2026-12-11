@@ -1,0 +1,57 @@
+name: Build ps5-mvfg
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout workflow repo
+        uses: actions/checkout@v4
+
+      - name: Checkout ps5-mvfg
+        uses: actions/checkout@v7
+        with:
+          repository: Swordpdf/ps5-mvfg
+          path: ps5-mvfg
+
+      - name: Checkout PS5SX2
+        uses: actions/checkout@v7
+        with:
+          repository: Swordpdf/PS5SX2
+          path: PS5SX2
+
+      - name: Install build tools (curl, unzip, clang, lld)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl unzip clang lld
+          command -v curl unzip clang clang++ ld.lld
+
+      - name: Setup toolchain
+        working-directory: ps5-mvfg
+        run: bash toolchain/setup.sh
+
+      - name: Build module and payload
+        working-directory: ps5-mvfg
+        env:
+          PS5SX2: ${{ github.workspace }}/PS5SX2
+          #LOSSLESS_DLL_B64: ${{ secrets.LOSSLESS_DLL_B64 }}
+        run: |
+          set -euo pipefail
+          #if [ -z "$LOSSLESS_DLL_B64" ]; then
+          #  echo "::error::Secret LOSSLESS_DLL_B64 ist nicht gesetzt."
+          #  exit 1
+          #fi
+          #echo "$LOSSLESS_DLL_B64" | base64 -d > "Lossless.dll"
+          bash toolchain/build-all.sh
+          PAYLOAD=native/one/ps5-fg-tester.elf bash native/auto/build.sh
+
+      - name: Upload payload
+        uses: actions/upload-artifact@v7
+        with:
+          name: auto-mvfg120
+          path: |
+            ps5-mvfg/native/one/*.elf
+            ps5-mvfg/native/auto/*.elf
+          if-no-files-found: error
