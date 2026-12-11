@@ -51,14 +51,8 @@
       "name": "ps5-mvfg-test",
       "filename": "auto-mvfg120.elf",
       "url": "https://raw.githubusercontent.com/Frankmaaan/pldmgr/refs/heads/main/ps5-mvfg/auto-mvfg120.elf",
-      "description": "Frame generation for PS5 games on a jailbroken PS5 or PS5 Pro: 30 → 60 and 40 → 120 fps, with an in-game menu",
       "version": "v0.10T5Y",
       "last_update": "2026-12-08",
-      "category": "Game Patches",
-      "author": "Swordpdf",
-      "icon_key": "ps5-mvfg",
-      "details_url": "https://raw.githubusercontent.com/Swordpdf/ps5-mvfg/main/README.md",
-      "source": "https://github.com/Swordpdf/ps5-mvfg"
     },
     {
       "id": "gtavi-unlockfps",
