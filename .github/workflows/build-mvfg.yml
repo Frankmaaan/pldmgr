@@ -22,11 +22,8 @@ jobs:
           repository: Swordpdf/PS5SX2
           path: PS5SX2
 
-      - name: Install build tools (curl, unzip, clang, lld)
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y curl unzip clang lld glslang-tools
-          command -v curl unzip clang clang++ ld.lld
+      - name: Install LLVM 18, zlib and the shader compiler
+        run: sudo apt-get update && sudo apt-get install -y clang-18 lld-18 llvm-18 zlib1g-dev glslang-tools spirv-tools
 
       - name: Setup toolchain
         working-directory: ps5-mvfg
