@@ -26,6 +26,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y clang-18 lld-18 llvm-18 zlib1g-dev glslang-tools spirv-tools
 
       - name: Setup toolchain (debug)
+        working-directory: ps5-mvfg
         run: |
           set +e
           bash -x toolchain/setup.sh 2>&1 | tee setup_full.log
