@@ -39,9 +39,7 @@ jobs:
 
       - name: Setup toolchain
         working-directory: ps5-mvfg
-        run: |
-          bash toolchain/setup.sh
-          source toolchain/env.sh
+        run: bash toolchain/setup.sh
 
       - name: Build module and payload
         working-directory: ps5-mvfg
@@ -55,6 +53,7 @@ jobs:
           #  exit 1
           #fi
           #echo "$LOSSLESS_DLL_B64" | base64 -d > "Lossless.dll"
+          source toolchain/env.sh
           bash toolchain/build-all.sh
           PAYLOAD=native/one/ps5-fg-tester.elf bash native/auto/build.sh
 
