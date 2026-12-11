@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout workflow repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout ps5-mvfg
         uses: actions/checkout@v7
@@ -25,7 +25,7 @@ jobs:
       - name: Install build tools (curl, unzip, clang, lld)
         run: |
           sudo apt-get update
-          sudo apt-get install -y curl unzip clang lld
+          sudo apt-get install -y curl unzip clang lld glslang-tools
           command -v curl unzip clang clang++ ld.lld
 
       - name: Setup toolchain
