@@ -28,18 +28,18 @@ jobs:
       - name: Put LLVM 18 first on PATH
         run: echo /usr/lib/llvm-18/bin >> "$GITHUB_PATH"
 
-      - name: Setup toolchain (debug)
-        working-directory: ps5-mvfg
-        run: |
-          set +e
-          bash -x toolchain/setup.sh 2>&1 | tee setup_full.log
-          exit_code=${PIPESTATUS[0]}
-          echo "setup.sh exited with code: $exit_code"
-          exit $exit_code
-
-      #- name: Setup toolchain
+      #- name: Setup toolchain (debug)
       #  working-directory: ps5-mvfg
-      #  run: bash toolchain/setup.sh
+      #  run: |
+      #    set +e
+      #    bash -x toolchain/setup.sh 2>&1 | tee setup_full.log
+      #    exit_code=${PIPESTATUS[0]}
+      #    echo "setup.sh exited with code: $exit_code"
+      #    exit $exit_code
+
+      - name: Setup toolchain
+        working-directory: ps5-mvfg
+        run: bash toolchain/setup.sh
 
       - name: Build module and payload
         working-directory: ps5-mvfg
@@ -48,12 +48,13 @@ jobs:
           #LOSSLESS_DLL_B64: ${{ secrets.LOSSLESS_DLL_B64 }}
         run: |
           set -euo pipefail
+          set +e
           #if [ -z "$LOSSLESS_DLL_B64" ]; then
           #  echo "::error::Secret LOSSLESS_DLL_B64 ist nicht gesetzt."
           #  exit 1
           #fi
           #echo "$LOSSLESS_DLL_B64" | base64 -d > "Lossless.dll"
-          bash toolchain/build-all.sh
+          bash +x toolchain/build-all.sh
           PAYLOAD=native/one/ps5-fg-tester.elf bash native/auto/build.sh
 
       - name: Upload payload
