@@ -75,6 +75,15 @@
       "icon_key": "vi-patch",
       "details_url": "https://raw.githubusercontent.com/ZiZc3/VI-Patch/refs/heads/main/README.md",
       "source": "https://github.com/ZiZc3/VI-Patch"
+    },
+    {
+      "name": "PS5 Library",
+      "filename": "ps5-library.elf",
+      "url": "https://github.com/deox1111/ps5-library/releases/download/v0.7.39/ps5-library.elf",
+      "description": "A game library for jailbroken PS5: browse your catalogs, verify a download on the console, and the library downloads, unpacks and installs the game. Web UI on port 9999.",
+      "version": "v0.7.39",
+      "category": "Utilities",
+      "checksum": "d3e5b913833941cf36392e3ad056aca788edda093bce9be0b60be105d549e5ad"
     }
   ]
 }
