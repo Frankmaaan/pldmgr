@@ -92,6 +92,21 @@
       "source": "https://github.com/ZiZc3/VI-Patch"
     },
     {
+      "id": "vi-patch-2",
+      "name": "VI-Patch",
+      "filename": "vi-patch.elf",
+      "url": "https://github.com/OfficerMeido/VI-Patch/releases/download/V1/vi-patch.elf",
+      "description": "VI-Patch is a set of patches for Grand Theft Auto VI",
+      "version": "v1",
+      "last_update": "2026-12-15",
+      "category": "Game Patches",
+      "checksum": "3780c09f685d79d5575d8b6942eea8cea31c4c3ff18812d6ed693dc9cd443c38",
+      "author": "OfficerMeido",
+      "icon_key": "vi-patch-2",
+      "details_url": "https://raw.githubusercontent.com/OfficerMeido/VI-Patch/refs/heads/main/README.md",
+      "source": "https://github.com/OfficerMeido/VI-Patch"
+    },
+    {
       "name": "PS5 Library",
       "filename": "ps5-library.elf",
       "url": "https://github.com/deox1111/ps5-library/releases/download/v0.7.39/ps5-library.elf",
