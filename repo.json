@@ -93,8 +93,8 @@
     },
     {
       "id": "vi-patch-2",
-      "name": "VI-Patch",
-      "filename": "vi-patch.elf",
+      "name": "VI-Patch 2",
+      "filename": "vi-patch-2.elf",
       "url": "https://github.com/OfficerMeido/VI-Patch/releases/download/V1/vi-patch.elf",
       "description": "VI-Patch is a set of patches for Grand Theft Auto VI",
       "version": "v1",
